@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+/build/
+/dist/
+/inspect_dxgi.c
+/inspect_dxgi.exe
+/rebirth-hdr-early/
+*.log
+*.cxlog*
+**/.ff7-nohdr/
