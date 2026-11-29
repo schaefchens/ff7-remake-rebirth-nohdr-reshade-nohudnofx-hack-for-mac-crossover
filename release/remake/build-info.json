@@ -1,0 +1,884 @@
+{
+  "format_version": 2,
+  "game": "ff7remake",
+  "architecture": "x86_64",
+  "loader_sha256": "b15507834bb4d1248d2e7a790ea3fbda126e476541e1517577938b9f51d1054c",
+  "ffviihook_exports": [
+    {
+      "ordinal": 1,
+      "name": "DllMain_stub"
+    },
+    {
+      "ordinal": 2,
+      "name": "XInputGetState"
+    },
+    {
+      "ordinal": 3,
+      "name": "XInputSetState"
+    },
+    {
+      "ordinal": 4,
+      "name": "XInputGetCapabilities"
+    },
+    {
+      "ordinal": 5,
+      "name": "XInputEnable"
+    },
+    {
+      "ordinal": 6,
+      "name": "XInputGetDSoundAudioDeviceGuids"
+    },
+    {
+      "ordinal": 7,
+      "name": "XInputGetBatteryInformation"
+    },
+    {
+      "ordinal": 8,
+      "name": "XInputGetKeystroke"
+    },
+    {
+      "ordinal": 9,
+      "name": "DirectInput8Create"
+    },
+    {
+      "ordinal": 10,
+      "name": "DXGIDumpJournal"
+    },
+    {
+      "ordinal": 11,
+      "name": "CreateDXGIFactory"
+    },
+    {
+      "ordinal": 12,
+      "name": "CreateDXGIFactory1"
+    },
+    {
+      "ordinal": 13,
+      "name": "CreateDXGIFactory2"
+    },
+    {
+      "ordinal": 14,
+      "name": "DXGID3D10CreateDevice"
+    },
+    {
+      "ordinal": 15,
+      "name": "DXGID3D10CreateLayeredDevice"
+    },
+    {
+      "ordinal": 16,
+      "name": "CloseDriver"
+    },
+    {
+      "ordinal": 17,
+      "name": "DXGID3D10GetLayeredDeviceSize"
+    },
+    {
+      "ordinal": 18,
+      "name": "DXGID3D10RegisterLayers"
+    },
+    {
+      "ordinal": 19,
+      "name": "DXGIGetDebugInterface1"
+    },
+    {
+      "ordinal": 20,
+      "name": "DXGIReportAdapterConfiguration"
+    },
+    {
+      "ordinal": 21,
+      "name": "X3DAudioInitialize"
+    },
+    {
+      "ordinal": 22,
+      "name": "X3DAudioCalculate"
+    },
+    {
+      "ordinal": 23,
+      "name": "CreateFX"
+    },
+    {
+      "ordinal": 24,
+      "name": "D3D11CreateDevice"
+    },
+    {
+      "ordinal": 25,
+      "name": "D3DPERF_BeginEvent"
+    },
+    {
+      "ordinal": 26,
+      "name": "D3DPERF_EndEvent"
+    },
+    {
+      "ordinal": 27,
+      "name": "DefDriverProc"
+    },
+    {
+      "ordinal": 28,
+      "name": "DriverCallback"
+    },
+    {
+      "ordinal": 29,
+      "name": "DrvGetModuleHandle"
+    },
+    {
+      "ordinal": 30,
+      "name": "GetDriverModuleHandle"
+    },
+    {
+      "ordinal": 31,
+      "name": "NotifyCallbackData"
+    },
+    {
+      "ordinal": 32,
+      "name": "OpenDriver"
+    },
+    {
+      "ordinal": 33,
+      "name": "PlaySound"
+    },
+    {
+      "ordinal": 34,
+      "name": "PlaySoundA"
+    },
+    {
+      "ordinal": 35,
+      "name": "PlaySoundW"
+    },
+    {
+      "ordinal": 36,
+      "name": "SendDriverMessage"
+    },
+    {
+      "ordinal": 37,
+      "name": "WOW32DriverCallback"
+    },
+    {
+      "ordinal": 38,
+      "name": "WOW32ResolveMultiMediaHandle"
+    },
+    {
+      "ordinal": 39,
+      "name": "WOWAppExit"
+    },
+    {
+      "ordinal": 40,
+      "name": "aux32Message"
+    },
+    {
+      "ordinal": 41,
+      "name": "auxGetDevCapsA"
+    },
+    {
+      "ordinal": 42,
+      "name": "auxGetDevCapsW"
+    },
+    {
+      "ordinal": 43,
+      "name": "auxGetNumDevs"
+    },
+    {
+      "ordinal": 44,
+      "name": "auxGetVolume"
+    },
+    {
+      "ordinal": 45,
+      "name": "auxOutMessage"
+    },
+    {
+      "ordinal": 46,
+      "name": "auxSetVolume"
+    },
+    {
+      "ordinal": 47,
+      "name": "joy32Message"
+    },
+    {
+      "ordinal": 48,
+      "name": "joyConfigChanged"
+    },
+    {
+      "ordinal": 49,
+      "name": "joyGetDevCapsA"
+    },
+    {
+      "ordinal": 50,
+      "name": "joyGetDevCapsW"
+    },
+    {
+      "ordinal": 51,
+      "name": "joyGetNumDevs"
+    },
+    {
+      "ordinal": 52,
+      "name": "joyGetPos"
+    },
+    {
+      "ordinal": 53,
+      "name": "joyGetPosEx"
+    },
+    {
+      "ordinal": 54,
+      "name": "joyGetThreshold"
+    },
+    {
+      "ordinal": 55,
+      "name": "joyReleaseCapture"
+    },
+    {
+      "ordinal": 56,
+      "name": "joySetCapture"
+    },
+    {
+      "ordinal": 57,
+      "name": "joySetThreshold"
+    },
+    {
+      "ordinal": 58,
+      "name": "mci32Message"
+    },
+    {
+      "ordinal": 59,
+      "name": "mciDriverNotify"
+    },
+    {
+      "ordinal": 60,
+      "name": "mciDriverYield"
+    },
+    {
+      "ordinal": 61,
+      "name": "mciExecute"
+    },
+    {
+      "ordinal": 62,
+      "name": "mciFreeCommandResource"
+    },
+    {
+      "ordinal": 63,
+      "name": "mciGetCreatorTask"
+    },
+    {
+      "ordinal": 64,
+      "name": "mciGetDeviceIDA"
+    },
+    {
+      "ordinal": 65,
+      "name": "mciGetDeviceIDFromElementIDA"
+    },
+    {
+      "ordinal": 66,
+      "name": "mciGetDeviceIDFromElementIDW"
+    },
+    {
+      "ordinal": 67,
+      "name": "mciGetDeviceIDW"
+    },
+    {
+      "ordinal": 68,
+      "name": "mciGetDriverData"
+    },
+    {
+      "ordinal": 69,
+      "name": "mciGetErrorStringA"
+    },
+    {
+      "ordinal": 70,
+      "name": "mciGetErrorStringW"
+    },
+    {
+      "ordinal": 71,
+      "name": "mciGetYieldProc"
+    },
+    {
+      "ordinal": 72,
+      "name": "mciLoadCommandResource"
+    },
+    {
+      "ordinal": 73,
+      "name": "mciSendCommandA"
+    },
+    {
+      "ordinal": 74,
+      "name": "mciSendCommandW"
+    },
+    {
+      "ordinal": 75,
+      "name": "mciSendStringA"
+    },
+    {
+      "ordinal": 76,
+      "name": "mciSendStringW"
+    },
+    {
+      "ordinal": 77,
+      "name": "mciSetDriverData"
+    },
+    {
+      "ordinal": 78,
+      "name": "mciSetYieldProc"
+    },
+    {
+      "ordinal": 79,
+      "name": "mid32Message"
+    },
+    {
+      "ordinal": 80,
+      "name": "midiConnect"
+    },
+    {
+      "ordinal": 81,
+      "name": "midiDisconnect"
+    },
+    {
+      "ordinal": 82,
+      "name": "midiInAddBuffer"
+    },
+    {
+      "ordinal": 83,
+      "name": "midiInClose"
+    },
+    {
+      "ordinal": 84,
+      "name": "midiInGetDevCapsA"
+    },
+    {
+      "ordinal": 85,
+      "name": "midiInGetDevCapsW"
+    },
+    {
+      "ordinal": 86,
+      "name": "midiInGetErrorTextA"
+    },
+    {
+      "ordinal": 87,
+      "name": "midiInGetErrorTextW"
+    },
+    {
+      "ordinal": 88,
+      "name": "midiInGetID"
+    },
+    {
+      "ordinal": 89,
+      "name": "midiInGetNumDevs"
+    },
+    {
+      "ordinal": 90,
+      "name": "midiInMessage"
+    },
+    {
+      "ordinal": 91,
+      "name": "midiInOpen"
+    },
+    {
+      "ordinal": 92,
+      "name": "midiInPrepareHeader"
+    },
+    {
+      "ordinal": 93,
+      "name": "midiInReset"
+    },
+    {
+      "ordinal": 94,
+      "name": "midiInStart"
+    },
+    {
+      "ordinal": 95,
+      "name": "midiInStop"
+    },
+    {
+      "ordinal": 96,
+      "name": "midiInUnprepareHeader"
+    },
+    {
+      "ordinal": 97,
+      "name": "midiOutCacheDrumPatches"
+    },
+    {
+      "ordinal": 98,
+      "name": "midiOutCachePatches"
+    },
+    {
+      "ordinal": 99,
+      "name": "midiOutClose"
+    },
+    {
+      "ordinal": 100,
+      "name": "midiOutGetDevCapsA"
+    },
+    {
+      "ordinal": 101,
+      "name": "midiOutGetDevCapsW"
+    },
+    {
+      "ordinal": 102,
+      "name": "midiOutGetErrorTextA"
+    },
+    {
+      "ordinal": 103,
+      "name": "midiOutGetErrorTextW"
+    },
+    {
+      "ordinal": 104,
+      "name": "midiOutGetID"
+    },
+    {
+      "ordinal": 105,
+      "name": "midiOutGetNumDevs"
+    },
+    {
+      "ordinal": 106,
+      "name": "midiOutGetVolume"
+    },
+    {
+      "ordinal": 107,
+      "name": "midiOutLongMsg"
+    },
+    {
+      "ordinal": 108,
+      "name": "midiOutMessage"
+    },
+    {
+      "ordinal": 109,
+      "name": "midiOutOpen"
+    },
+    {
+      "ordinal": 110,
+      "name": "midiOutPrepareHeader"
+    },
+    {
+      "ordinal": 111,
+      "name": "midiOutReset"
+    },
+    {
+      "ordinal": 112,
+      "name": "midiOutSetVolume"
+    },
+    {
+      "ordinal": 113,
+      "name": "midiOutShortMsg"
+    },
+    {
+      "ordinal": 114,
+      "name": "midiOutUnprepareHeader"
+    },
+    {
+      "ordinal": 115,
+      "name": "midiStreamClose"
+    },
+    {
+      "ordinal": 116,
+      "name": "midiStreamOpen"
+    },
+    {
+      "ordinal": 117,
+      "name": "midiStreamOut"
+    },
+    {
+      "ordinal": 118,
+      "name": "midiStreamPause"
+    },
+    {
+      "ordinal": 119,
+      "name": "midiStreamPosition"
+    },
+    {
+      "ordinal": 120,
+      "name": "midiStreamProperty"
+    },
+    {
+      "ordinal": 121,
+      "name": "midiStreamRestart"
+    },
+    {
+      "ordinal": 122,
+      "name": "midiStreamStop"
+    },
+    {
+      "ordinal": 123,
+      "name": "mixerClose"
+    },
+    {
+      "ordinal": 124,
+      "name": "mixerGetControlDetailsA"
+    },
+    {
+      "ordinal": 125,
+      "name": "mixerGetControlDetailsW"
+    },
+    {
+      "ordinal": 126,
+      "name": "mixerGetDevCapsA"
+    },
+    {
+      "ordinal": 127,
+      "name": "mixerGetDevCapsW"
+    },
+    {
+      "ordinal": 128,
+      "name": "mixerGetID"
+    },
+    {
+      "ordinal": 129,
+      "name": "mixerGetLineControlsA"
+    },
+    {
+      "ordinal": 130,
+      "name": "mixerGetLineControlsW"
+    },
+    {
+      "ordinal": 131,
+      "name": "mixerGetLineInfoA"
+    },
+    {
+      "ordinal": 132,
+      "name": "mixerGetLineInfoW"
+    },
+    {
+      "ordinal": 133,
+      "name": "mixerGetNumDevs"
+    },
+    {
+      "ordinal": 134,
+      "name": "mixerMessage"
+    },
+    {
+      "ordinal": 135,
+      "name": "mixerOpen"
+    },
+    {
+      "ordinal": 136,
+      "name": "mixerSetControlDetails"
+    },
+    {
+      "ordinal": 137,
+      "name": "mmDrvInstall"
+    },
+    {
+      "ordinal": 138,
+      "name": "mmGetCurrentTask"
+    },
+    {
+      "ordinal": 139,
+      "name": "mmTaskBlock"
+    },
+    {
+      "ordinal": 140,
+      "name": "mmTaskCreate"
+    },
+    {
+      "ordinal": 141,
+      "name": "mmTaskSignal"
+    },
+    {
+      "ordinal": 142,
+      "name": "mmTaskYield"
+    },
+    {
+      "ordinal": 143,
+      "name": "mmioAdvance"
+    },
+    {
+      "ordinal": 144,
+      "name": "mmioAscend"
+    },
+    {
+      "ordinal": 145,
+      "name": "mmioClose"
+    },
+    {
+      "ordinal": 146,
+      "name": "mmioCreateChunk"
+    },
+    {
+      "ordinal": 147,
+      "name": "mmioDescend"
+    },
+    {
+      "ordinal": 148,
+      "name": "mmioFlush"
+    },
+    {
+      "ordinal": 149,
+      "name": "mmioGetInfo"
+    },
+    {
+      "ordinal": 150,
+      "name": "mmioInstallIOProcA"
+    },
+    {
+      "ordinal": 151,
+      "name": "mmioInstallIOProcW"
+    },
+    {
+      "ordinal": 152,
+      "name": "mmioOpenA"
+    },
+    {
+      "ordinal": 153,
+      "name": "mmioOpenW"
+    },
+    {
+      "ordinal": 154,
+      "name": "mmioRead"
+    },
+    {
+      "ordinal": 155,
+      "name": "mmioRenameA"
+    },
+    {
+      "ordinal": 156,
+      "name": "mmioRenameW"
+    },
+    {
+      "ordinal": 157,
+      "name": "mmioSeek"
+    },
+    {
+      "ordinal": 158,
+      "name": "mmioSendMessage"
+    },
+    {
+      "ordinal": 159,
+      "name": "mmioSetBuffer"
+    },
+    {
+      "ordinal": 160,
+      "name": "mmioSetInfo"
+    },
+    {
+      "ordinal": 161,
+      "name": "mmioStringToFOURCCA"
+    },
+    {
+      "ordinal": 162,
+      "name": "mmioStringToFOURCCW"
+    },
+    {
+      "ordinal": 163,
+      "name": "mmioWrite"
+    },
+    {
+      "ordinal": 164,
+      "name": "mmsystemGetVersion"
+    },
+    {
+      "ordinal": 165,
+      "name": "mod32Message"
+    },
+    {
+      "ordinal": 166,
+      "name": "mxd32Message"
+    },
+    {
+      "ordinal": 167,
+      "name": "sndPlaySoundA"
+    },
+    {
+      "ordinal": 168,
+      "name": "sndPlaySoundW"
+    },
+    {
+      "ordinal": 169,
+      "name": "tid32Message"
+    },
+    {
+      "ordinal": 170,
+      "name": "timeBeginPeriod"
+    },
+    {
+      "ordinal": 171,
+      "name": "timeEndPeriod"
+    },
+    {
+      "ordinal": 172,
+      "name": "timeGetDevCaps"
+    },
+    {
+      "ordinal": 173,
+      "name": "timeGetSystemTime"
+    },
+    {
+      "ordinal": 174,
+      "name": "timeGetTime"
+    },
+    {
+      "ordinal": 175,
+      "name": "timeKillEvent"
+    },
+    {
+      "ordinal": 176,
+      "name": "timeSetEvent"
+    },
+    {
+      "ordinal": 177,
+      "name": "waveInAddBuffer"
+    },
+    {
+      "ordinal": 178,
+      "name": "waveInClose"
+    },
+    {
+      "ordinal": 179,
+      "name": "waveInGetDevCapsA"
+    },
+    {
+      "ordinal": 180,
+      "name": "waveInGetDevCapsW"
+    },
+    {
+      "ordinal": 181,
+      "name": "waveInGetErrorTextA"
+    },
+    {
+      "ordinal": 182,
+      "name": "waveInGetErrorTextW"
+    },
+    {
+      "ordinal": 183,
+      "name": "waveInGetID"
+    },
+    {
+      "ordinal": 184,
+      "name": "waveInGetNumDevs"
+    },
+    {
+      "ordinal": 185,
+      "name": "waveInGetPosition"
+    },
+    {
+      "ordinal": 186,
+      "name": "waveInMessage"
+    },
+    {
+      "ordinal": 187,
+      "name": "waveInOpen"
+    },
+    {
+      "ordinal": 188,
+      "name": "waveInPrepareHeader"
+    },
+    {
+      "ordinal": 189,
+      "name": "waveInReset"
+    },
+    {
+      "ordinal": 190,
+      "name": "waveInStart"
+    },
+    {
+      "ordinal": 191,
+      "name": "waveInStop"
+    },
+    {
+      "ordinal": 192,
+      "name": "waveInUnprepareHeader"
+    },
+    {
+      "ordinal": 193,
+      "name": "waveOutBreakLoop"
+    },
+    {
+      "ordinal": 194,
+      "name": "waveOutClose"
+    },
+    {
+      "ordinal": 195,
+      "name": "waveOutGetDevCapsA"
+    },
+    {
+      "ordinal": 196,
+      "name": "waveOutGetDevCapsW"
+    },
+    {
+      "ordinal": 197,
+      "name": "waveOutGetErrorTextA"
+    },
+    {
+      "ordinal": 198,
+      "name": "waveOutGetErrorTextW"
+    },
+    {
+      "ordinal": 199,
+      "name": "waveOutGetID"
+    },
+    {
+      "ordinal": 200,
+      "name": "waveOutGetNumDevs"
+    },
+    {
+      "ordinal": 201,
+      "name": "waveOutGetPitch"
+    },
+    {
+      "ordinal": 202,
+      "name": "waveOutGetPlaybackRate"
+    },
+    {
+      "ordinal": 203,
+      "name": "waveOutGetPosition"
+    },
+    {
+      "ordinal": 204,
+      "name": "waveOutGetVolume"
+    },
+    {
+      "ordinal": 205,
+      "name": "waveOutMessage"
+    },
+    {
+      "ordinal": 206,
+      "name": "waveOutOpen"
+    },
+    {
+      "ordinal": 207,
+      "name": "waveOutPause"
+    },
+    {
+      "ordinal": 208,
+      "name": "waveOutPrepareHeader"
+    },
+    {
+      "ordinal": 209,
+      "name": "waveOutReset"
+    },
+    {
+      "ordinal": 210,
+      "name": "waveOutRestart"
+    },
+    {
+      "ordinal": 211,
+      "name": "waveOutSetPitch"
+    },
+    {
+      "ordinal": 212,
+      "name": "waveOutSetPlaybackRate"
+    },
+    {
+      "ordinal": 213,
+      "name": "waveOutSetVolume"
+    },
+    {
+      "ordinal": 214,
+      "name": "waveOutUnprepareHeader"
+    },
+    {
+      "ordinal": 215,
+      "name": "waveOutWrite"
+    },
+    {
+      "ordinal": 216,
+      "name": "wid32Message"
+    },
+    {
+      "ordinal": 217,
+      "name": "wod32Message"
+    }
+  ],
+  "compatibility": {
+    "reshade_version": "6.7.3.2148",
+    "reshade_sha256": "ec9245d05c11751f2ac0d2256e6921ad8fb36be9172ef6d587856591eb729a25",
+    "shader_toggler_version": "1.3.3.0",
+    "shader_toggler_sha256": "52a3d595da886077e4d7e6c17017f7d68445e453ecbb055485a631197ecb0e5b",
+    "status": "experimental; user retest and isolated reload stress test passed"
+  },
+  "provenance": "Preserved game-tested development binary; public source subsequently consolidated into game-specific build paths."
+}

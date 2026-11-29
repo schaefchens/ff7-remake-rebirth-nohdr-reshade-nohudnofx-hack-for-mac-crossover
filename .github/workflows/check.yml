@@ -19,5 +19,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64
       - name: Test installer and packaged release
         run: python3 -m unittest discover -s tests -v
-      - name: Build and verify exports
-        run: python3 build.py --output build/ci
+      - name: Build Rebirth and verify exports
+        run: python3 build.py --game rebirth --output build/ci/rebirth
+      - name: Build Remake and verify exports
+        run: python3 build.py --game remake --output build/ci/remake

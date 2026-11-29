@@ -10,14 +10,16 @@ import subprocess
 import tempfile
 
 from scripts.pe import export_layout, exports
+from scripts.profiles import GAMES, compatibility
 
 ROOT = Path(__file__).resolve().parent
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--game", choices=GAMES, default="rebirth", help="Game-specific compatibility path")
     parser.add_argument("--ffviihook", type=Path, help="Build against this original FFVIIHook's exports")
-    parser.add_argument("--output", type=Path, default=ROOT / "release")
+    parser.add_argument("--output", type=Path, help="Defaults to release/<game>")
     parser.add_argument("--prefix", default="x86_64-w64-mingw32-", help="MinGW tool prefix")
     args = parser.parse_args()
     cc, dlltool = args.prefix + "gcc", args.prefix + "dlltool"
@@ -35,7 +37,7 @@ def main():
             parser.error("Unnamed or unsupported exports require a separate loader implementation")
     if not {(2, "XInputGetState"), (3, "XInputSetState")} <= {(item["ordinal"], item["name"]) for item in layout}:
         parser.error("Expected XInputGetState @2 and XInputSetState @3")
-    output = args.output.resolve()
+    output = (args.output or ROOT / "release" / args.game).resolve()
     output.mkdir(parents=True, exist_ok=True)
     (ROOT / "build").mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="loader-", dir=ROOT / "build") as temporary:
@@ -60,7 +62,8 @@ def main():
             raise RuntimeError("Unexpected MinGW import library layout")
         library.write_bytes(data.replace(placeholder, relative.ljust(len(placeholder), b"\0")))
         binary = work / "xinput1_3.dll"
-        subprocess.run([cc, "-shared", "-O2", "-Wall", "-Wextra", "-Werror",
+        defines = ["-DFF7_REMAKE"] if args.game == "remake" else []
+        subprocess.run([cc, *defines, "-shared", "-O2", "-Wall", "-Wextra", "-Werror",
                         "-Wno-cast-function-type", "-Wno-misleading-indentation", "-static-libgcc",
                         "-Wl,--no-insert-timestamp", "-Wl,--strip-debug", "-o", str(binary),
                         str(ROOT / "src/hdrfix.c"), str(ROOT / "src/xinput_bridge.c"),
@@ -71,9 +74,9 @@ def main():
             if item["name"] not in ("XInputGetState", "XInputSetState") and item["forwarder"] != "FFVIIHook/xinput1_3." + item["name"]:
                 raise RuntimeError("Incorrect FFVIIHook export forwarding")
         shutil.copy2(binary, output / binary.name)
-    metadata = {"format_version": 1, "game": "ff7rebirth", "architecture": "x86_64",
+    metadata = {"format_version": 2, "game": GAMES[args.game]["id"], "architecture": "x86_64",
                 "loader_sha256": hashlib.sha256((output / "xinput1_3.dll").read_bytes()).hexdigest(),
-                "ffviihook_exports": layout}
+                "ffviihook_exports": layout, "compatibility": compatibility(args.game)}
     (output / "build-info.json").write_text(json.dumps(metadata, indent=2) + "\n")
     print(f"Built {output / 'xinput1_3.dll'}; verified {len(layout)} export names, ordinals and forwarders")
 

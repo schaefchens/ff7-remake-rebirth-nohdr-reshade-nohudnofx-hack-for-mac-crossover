@@ -1,0 +1,8 @@
+# Credits and separately obtained dependencies
+
+- The SDR capability filtering originated in [tholtman1-del's Witcher 3 Mac HDR fix](https://github.com/tholtman1-del/witcher3-mac-hdr-fix). Its MIT notice is retained in [LICENSE](LICENSE).
+- **FFVIIHook by emoose:** [Remake](https://www.nexusmods.com/finalfantasy7remake/mods/74), [Rebirth](https://www.nexusmods.com/finalfantasy7rebirth/mods/4). Obtain the original DLL separately. This repository records the tested export interface and supplies a wrapper; it does not bundle FFVIIHook or game files.
+- **ReShade by crosire and contributors:** [upstream source](https://github.com/crosire/reshade/tree/v6.7.3). The loader contains compatibility logic for the exact binary listed in [COMPATIBILITY.md](docs/COMPATIBILITY.md), including in-memory patches. No ReShade DLL or patched on-disk copy is distributed here.
+- **ShaderToggler by Frans Bouma**, and **Gametism's game-specific HUD / effects configurations and Advanced variant:** [upstream ShaderToggler](https://github.com/FransBouma/ShaderToggler), [Remake mod](https://www.nexusmods.com/finalfantasy7remake/mods/1885), [Rebirth mod](https://www.nexusmods.com/finalfantasy7rebirth/mods/419). Download the appropriate mod separately and respect its permissions. No add-on binary or downloaded shader-list configuration is included. The installer edits hotkeys in the user's own copy.
+
+The project's MIT license covers this project's code, not separately downloaded third-party assets. The only supplied ReShade configuration is the small overlay-key template in `profiles/ReShade.ini`. Test configurations contain synthetic probe shaders, not game shader lists.

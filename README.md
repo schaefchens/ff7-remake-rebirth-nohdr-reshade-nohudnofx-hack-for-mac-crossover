@@ -1,134 +1,109 @@
-# FF7 Rebirth NoHDR for Mac / CrossOver
+# FF7 Remake / Rebirth NoHDR + ReShade for Mac / CrossOver
 
-An experimental fix for the excessively bright or washed-out picture in **Final Fantasy VII Rebirth** running through **CrossOver with D3DMetal**. It reports an SDR display to the game so Rebirth chooses SDR output.
+Experimental loaders for **Final Fantasy VII Remake Intergrade** and **Final Fantasy VII Rebirth** on CrossOver with D3DMetal. They report an SDR display to fix excessive brightness, preserve FFVIIHook, and optionally load the supported ReShade / ShaderToggler mods for HUD and combat-effect controls.
 
-The fix loads through `xinput1_3.dll` and preserves your existing FFVIIHook. It uses CrossOver's DXGI implementation; it does not install a replacement `dxgi.dll`.
+**Rebirth can still produce a delayed fatal error. This is an experimental snapshot, not a stability release.**
 
-## Tested status
+| Game | Tested path | Current evidence |
+| --- | --- | --- |
+| Remake | CrossOver 26.3, D3DMetal, DirectX 11 (`-dx11`) | Brightness and toggles work. The previous save/title/reload failure could no longer be reproduced in the latest user retest; an isolated six-cycle rendering/cleanup test also passed. |
+| Rebirth | CrossOver 26.3, D3DMetal, DirectX 12 | Brightness and toggles work, but a delayed fatal error was subsequently reproduced. Its cause remains unresolved. |
 
-Rebirth opens normally and the excessive brightness is fixed on the development setup: **CrossOver 26.3, Steam build 23447986, D3DMetal**. The game log confirms that SDR was selected. Extended gameplay and other CrossOver versions have not been validated.
+See [known issues and testing limits](docs/KNOWN_ISSUES.md) before installing. Other CrossOver versions, graphics backends and dependency versions have not been established as compatible.
 
-**Final Fantasy VII Remake is untested.** Its imports suggest that a similar approach may work, but this installer supports Rebirth only.
+## Choose an installation method
 
-## Install
+- **[Manual installation: copy the files yourself](docs/MANUAL_INSTALL.md)** — no Python or compiler required; includes exact file locations, hotkeys, updating and removal.
+- **Installer** — Python 3.9+; backs up affected files, validates dependencies, sets Mac-friendly shortcuts and can restore the previous files.
 
-Requirements: CrossOver with D3DMetal, the Steam version of Rebirth, **Python 3.9 or newer**, and [FFVIIHook for Rebirth by emoose](https://www.nexusmods.com/finalfantasy7rebirth/mods/4). Download FFVIIHook separately and install it according to its instructions first. The original FFVIIHook DLL is not included here.
+[Download the repository ZIP](https://github.com/schaefchens/ff7-remake-rebirth-nohdr-reshade-nohudnofx-hack-for-mac-crossover/archive/refs/heads/main.zip), extract it and keep the whole folder together. Prebuilt loaders are in `release/remake/` and `release/rebirth/`. Pick the loader for your game; the DLLs are different.
 
-1. Quit Rebirth.
-2. [Download this repository as a ZIP](https://github.com/schaefchens/ff7-rebirth-nohdr-hack-for-mac-crossover/archive/refs/heads/main.zip) and extract it. Keep the whole folder together; the prebuilt loader is included in `release/`.
-3. Double-click **Install NoHDR.command**. It finds Rebirth in CrossOver bottles, or asks for its `End/Binaries/Win64` folder. If macOS prevents opening the script, run the Terminal command below instead.
-4. In CrossOver, select the game's bottle, open **Run Command**, and run `winecfg`. On its **Libraries** tab, add `xinput1_3`, edit the override, and select **Native then Builtin**. Apply the change.
-5. Start Rebirth normally from Steam.
+## Dependencies
 
-If Python is missing, install it from [python.org](https://www.python.org/downloads/macos/) and try again. No compiler is needed to use the included DLL.
+Install the original **FFVIIHook by emoose** for your game first:
 
-For Terminal installation, open Terminal in the extracted repository folder and run:
+| Game | FFVIIHook | Optional HUD / effects mod by Gametism |
+| --- | --- | --- |
+| Remake | [FFVIIHook](https://www.nexusmods.com/finalfantasy7remake/mods/74) | [No HUD / no VFX mod](https://www.nexusmods.com/finalfantasy7remake/mods/1885) |
+| Rebirth | [FFVIIHook](https://www.nexusmods.com/finalfantasy7rebirth/mods/4) | [No HUD / no VFX mod](https://www.nexusmods.com/finalfantasy7rebirth/mods/419) |
+
+Download third-party mods separately. This repository includes none of their DLLs, add-ons or shader lists. For HUD/effects support, **the exact tested ReShade and game-specific ShaderToggler builds are required**; see [versions and SHA-256 checksums](docs/COMPATIBILITY.md). A newer download is not automatically compatible.
+
+## Installer
+
+Quit **both games** before installation or restoration. If an earlier version of this installer is recorded, restore it first. For an existing manual installation, follow the [manual update instructions](docs/MANUAL_INSTALL.md#updating-an-existing-installation).
+
+For the brightness fix alone, double-click **Install NoHDR.command**. It detects both games in CrossOver bottles and asks you to select one if necessary. Alternatively, open Terminal in this repository folder:
 
 ```sh
-python3 scripts/manage.py install
+python3 scripts/manage.py install --game "/path/to/GAME/End/Binaries/Win64"
 ```
 
-To select the game explicitly:
+For HUD/effects support, extract your game's mod into a separate folder containing `dxgi.dll`, `ShaderToggler.addon64` and `ShaderToggler.ini`, then run:
 
 ```sh
-python3 scripts/manage.py install --game "/path/to/FINAL FANTASY VII REBIRTH/End/Binaries/Win64"
+python3 scripts/manage.py install \
+  --game "/path/to/GAME/End/Binaries/Win64" \
+  --mod-dir "/path/to/extracted/mod"
 ```
 
-The installer checks FFVIIHook's export names and ordinals against the loader before changing anything. It saves the original files and their checksums under `Win64/.ff7-nohdr/backups/`.
+If those three mod files are already in the game's Win64 folder, double-click **Install HUD and effects.command**, or use `install --with-reshade`. The installer saves the original files, renames the supported ReShade DLL to `ReShade64.dll`, and removes its local `dxgi.dll` entry. It remaps the downloaded shader configuration's shortcuts without changing its shader lists. `--keep-hotkeys` preserves the supplied bindings instead. `--dry-run` validates an install without changing files.
 
-After installation, the DLL layout is:
+After either installation method:
+
+1. In CrossOver, select the game's bottle, open **Run Command** and run `winecfg`.
+2. On **Libraries**, add `xinput1_3`, edit it and select **Native then Builtin**. Apply.
+3. For **Remake**, put `-dx11` in its Steam launch options to match the tested path. Rebirth uses DirectX 12. Start the game from Steam.
+
+The installer does not change Wine settings, Steam launch options or Engine.ini. If an existing `dinput8.dll` is an old HDR patch you want to disable, add `--disable-dinput8`; it will be backed up. Unrelated DXGI proxy chains must be removed using their own instructions before installation.
+
+The resulting layout is:
 
 ```text
 End/Binaries/Win64/
-├── xinput1_3.dll              # This project's HDR loader
-├── FFVIIHook/
-│   └── xinput1_3.dll          # Your original FFVIIHook, unchanged
-└── .ff7-nohdr/               # Local installation record and backups
+├── xinput1_3.dll                 This project's game-specific loader
+├── FFVIIHook/xinput1_3.dll       Your original FFVIIHook
+├── ReShade64.dll                Optional: your mod's renamed dxgi.dll
+├── ShaderToggler.addon64         Optional: your game's add-on
+├── ShaderToggler.ini             Optional: your game's shader groups
+├── ReShade.ini                   Optional: overlay settings
+└── .ff7-nohdr/                   Installer record and backups
 ```
 
-Keep your FFVIIHook configuration files in their existing locations. The loader preserves all 217 names and ordinals from the tested FFVIIHook interface, including its XInput forwarding.
+Leave FFVIIHook's other configuration files where its instructions place them. No local `dxgi.dll` is used after installation.
 
-### Existing HDR patches
+## Controls
 
-The installer stops if a local `dxgi.dll` or `dxgi_orig.dll` is present. Uninstall that proxy using its own instructions before installing this fix. DXGI proxy experiments caused startup failures on the tested CrossOver setup.
+The installer uses **F6 for HUD**, **F7 for maximum combat-effect reduction**, **F8 for the ReShade overlay**, **F9 for bloom**, **F10 for fog**, and **Backspace for the lighter combat-effect reduction**. F1–F5 provide additional game-specific controls. See the [complete shortcut table and manual key settings](docs/CONTROLS.md).
 
-An existing `dinput8.dll` also stops installation. If you know it is an older HDR patch that you want to disable, use:
+Use `fn` with the function keys if macOS assigns them system functions. The default bindings avoid F11/Exposé and F12/screenshots. To find other mod settings, open F8 → Add-ons → ShaderToggler and expand the groups. Effects already disabled by another configuration may show no visible change.
+
+## Restore or inspect
+
+Quit both games. Double-click **Restore previous DLLs.command**, or run:
 
 ```sh
-python3 scripts/manage.py install --disable-dinput8
+python3 scripts/manage.py restore --game "/path/to/GAME/End/Binaries/Win64"
+python3 scripts/manage.py status --game "/path/to/GAME/End/Binaries/Win64"
 ```
 
-That option backs up the DLL before removing it and restores it during uninstall. Check what the DLL belongs to before using this option; other mods may use the same filename.
+Backups are retained under `Win64/.ff7-nohdr/backups/`. Restore validates them and refuses to overwrite DLLs changed after installation. Used INI settings are saved under the backup's `after-use/` before the original settings are restored. Wine overrides are managed separately. Manual installations have their own [removal steps](docs/MANUAL_INSTALL.md#removal).
 
-Leave Steam launch options clear unless you need them for another purpose. Commands such as `WINEDLLOVERRIDES=... %command%` are Unix shell syntax and do not belong in Windows Steam's launch options inside the bottle.
+## Logs, source and tests
 
-## Restore the previous files
+The loader writes `%USERPROFILE%\remake-hdrfix.log` or `%USERPROFILE%\rebirth-hdrfix.log` in the bottle. `GetDesc1: reported SDR` confirms filtered display capabilities; `SetColorSpace1: ... (SDR accepted)` confirms an accepted SDR request when the game makes one. A 10-bit swap chain can still carry SDR; the HDR menu label alone does not establish whether output is HDR.
 
-Quit Rebirth and double-click **Restore previous DLLs.command**, or run:
+For a report, include the game/build, CrossOver version, backend, dependency checksums, reproduction steps and relevant log excerpts. Review logs for personal paths before sharing. [Known issues](docs/KNOWN_ISSUES.md) describe the outstanding Rebirth crash.
 
-```sh
-python3 scripts/manage.py restore
-```
-
-Add `--game "/path/to/Win64"` if needed. Restore checks the backups and puts the previous DLLs back. It retains the backup directory and refuses to overwrite files that another mod has changed since installation. The Wine library override is managed separately in `winecfg`.
-
-To check whether this installer has a record for the game:
-
-```sh
-python3 scripts/manage.py status
-```
-
-## Checking the result
-
-The loader writes `%USERPROFILE%\rebirth-hdrfix.log` inside the bottle, normally under:
-
-```text
-<bottle>/drive_c/users/<Windows user>/rebirth-hdrfix.log
-```
-
-A working run should contain `FF7 Rebirth NoHDR v5 loaded` and `GetDesc1: reported SDR`. When the game sets its swap-chain colour space, `SetColorSpace1: requested=0 ... (SDR accepted)` confirms SDR selection.
-
-A 10-bit swap chain (`format=24`) can still carry SDR. The patch changes advertised display capabilities; it does not force an 8-bit framebuffer or reinterpret HDR pixels as SDR. The display-settings label alone is not a reliable success check.
-
-For an issue report, include CrossOver version, graphics backend, game build, the log above, and whether startup or brightness failed. Review logs for personal paths before sharing them.
-
-## Build from source
-
-Install Python 3.9+ and MinGW-w64. On macOS with Homebrew:
+Build and run the installer tests:
 
 ```sh
 brew install mingw-w64
-python3 build.py
-```
-
-This builds the x86-64 Windows loader and its checksum metadata into `release/`. The default export interface is recorded in `src/ffviihook_exports.json`, so building does not require FFVIIHook itself. To read the interface from your own original DLL instead:
-
-```sh
-python3 build.py --ffviihook "/path/to/original/xinput1_3.dll"
-```
-
-Rebuilding against different exports does not establish compatibility with a different FFVIIHook version or game. Keep the DLL and its matching `build-info.json` together.
-
-### Validation
-
-```sh
+python3 build.py --game rebirth --output build/local/rebirth
+python3 build.py --game remake --output build/local/remake
 python3 -m unittest discover -s tests -v
 ```
 
-The tests check installation, backup integrity, failed-install recovery, mod conflicts, and restoration. CI also builds the loader and verifies its exports.
+See [development and isolated runtime tests](docs/DEVELOPMENT.md). CI builds both variants and verifies exports; it cannot establish game stability on CrossOver. The included prebuilt DLLs preserve the game-tested development snapshots; the public source was subsequently consolidated into game-specific build paths. A rebuild is not guaranteed to be byte-identical.
 
-An optional runtime test requires MinGW-w64 and a CrossOver bottle configured for D3DMetal:
-
-```sh
-python3 tools/smoke_test.py --bottle "Steam" --crossover "/Applications/CrossOver.app"
-```
-
-It builds a test-only XInput stand-in in a temporary directory and checks forwarding, SDR reporting, and D3D12 device creation. It does not change the installed game's DLLs. This catches the D3DMetal vtable-metadata regression that caused an earlier development build to crash.
-
-## Implementation and credits
-
-The XInput loader patches the executable's DXGI factory imports before the game's entry point. It also scans nearby modules briefly for later imports. Returned DXGI interfaces use shadow vtables, including the metadata preceding D3DMetal's method pointers. Output descriptions report SDR, HDR10/scRGB capability queries are filtered, and the game's colour-space requests pass through to CrossOver.
-
-Based on the MIT-licensed [Witcher 3 Mac HDR fix by tholtman1-del](https://github.com/tholtman1-del/witcher3-mac-hdr-fix), adapted for Rebirth's startup sequence and D3DMetal interfaces. See [LICENSE](LICENSE).
-
-[FFVIIHook](https://www.nexusmods.com/finalfantasy7rebirth/mods/4) is by emoose and is a separate dependency with its own permissions. This repository includes this project's loader, source, API export names, and tests; it does not redistribute FFVIIHook, game binaries, or the Nexus DXGI HDR mod.
+Based on [tholtman1-del's Witcher 3 Mac HDR fix](https://github.com/tholtman1-del/witcher3-mac-hdr-fix), with the XInput chain and FF7 / ReShade compatibility work added here. See [LICENSE](LICENSE) and [third-party credits](THIRD_PARTY.md).

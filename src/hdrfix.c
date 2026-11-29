@@ -1,4 +1,4 @@
-// Experimental FF7 Rebirth DXGI HDR capability filter for CrossOver/D3DMetal.
+// Experimental FF7 Remake / Rebirth compatibility loader for CrossOver/D3DMetal.
 // Original work: tholtman1-del (MIT); see LICENSE.
 // Revision 5: loaded through xinput1_3.dll before the executable starts.
 // Original FFVIIHook is preserved byte for byte in FFVIIHook/xinput1_3.dll.
@@ -6,9 +6,8 @@
 // Reports SDR display capabilities using CrossOver's original DXGI backend.
 // D3DMetal host vtables and their C++ metadata are copied rather than modified.
 //
-// Log: %USERPROFILE%\rebirth-hdrfix.log (lines show the swap chain format and colour space).
+// Build with FF7_REMAKE for the DirectX 11 Remake compatibility path.
 // Env: nonempty W3HDRFIX_ALLOW_HDR permits HDR while keeping diagnostic logging.
-// REBIRTH_HDR_LOG overrides the log path for isolated tests.
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <stdio.h>
@@ -17,6 +16,16 @@
 #include <tlhelp32.h>
 #include <initguid.h>
 #include <dxgi1_6.h>
+
+#ifdef FF7_REMAKE
+#define GAME_NAME "Remake"
+#define GAME_LOG_ENV "REMAKE_HDR_LOG"
+#define GAME_LOG_FILE "\\remake-hdrfix.log"
+#else
+#define GAME_NAME "Rebirth"
+#define GAME_LOG_ENV "REBIRTH_HDR_LOG"
+#define GAME_LOG_FILE "\\rebirth-hdrfix.log"
+#endif
 
 static FILE *logf;
 static CRITICAL_SECTION lock;
@@ -36,8 +45,11 @@ static void logmsg(const char *fmt, ...)
     LeaveCriticalSection(&lock);
     va_end(ap);
 }
+#ifdef FF7_REMAKE
+#include "crash_trace.h"
+#endif
 
-/* Rebirth diagnostic adaptation: hook actual game imports and returned interfaces.
+/* Remake diagnostic adaptation: hook actual game imports and returned interfaces.
    No replacement dxgi.dll, no forced swap-chain format or color-space conversion. */
 typedef HRESULT (WINAPI *QI)(void *, REFIID, void **);
 typedef HRESULT (WINAPI *Enum)(void *, UINT, void **);
@@ -186,7 +198,52 @@ static void hook_interface(void *p,REFIID iid)
     if(IS(IDXGISwapChain)||IS(IDXGISwapChain1)||IS(IDXGISwapChain2)||IS(IDXGISwapChain3)||IS(IDXGISwapChain4)){patch(p,0,hkQI);patch(p,13,hkResize);patch(p,15,hkContaining);if(IS(IDXGISwapChain3)||IS(IDXGISwapChain4)){patch(p,37,hkCheck);patch(p,38,hkSet);logmsg("SwapChain3+ hooks installed");}}
 }
 #undef IS
+/* ShaderToggler Advanced queries XInput from its DLL_PROCESS_ATTACH callback.
+   Wine's first XInputGetState starts a worker thread and waits for it; that
+   worker cannot finish while the calling thread holds the DLL loader lock.
+   A factory call runs outside DllMain, before ReShade loads the add-on. */
+static INIT_ONCE controller_once=INIT_ONCE_STATIC_INIT;
+static HMODULE reshade_module;
+#include "reshade_lifetime.h"
+#ifdef FF7_REMAKE
+#include "reshade_d3d11.h"
+#include "reshade_d3d11_cleanup.h"
+#endif
+static BOOL CALLBACK prepare_shader_toggler(PINIT_ONCE once,void *parameter,void **context)
+{
+    (void)once;(void)parameter;(void)context;
+    WCHAR path[MAX_PATH];DWORD n=GetModuleFileNameW(NULL,path,MAX_PATH);
+    if(!n||n>=MAX_PATH-32)return TRUE;
+    WCHAR *slash=wcsrchr(path,L'\\');if(!slash)return TRUE;
+    wcscpy(slash+1,L"ShaderToggler.addon64");
+    if(GetFileAttributesW(path)==INVALID_FILE_ATTRIBUTES)return TRUE;
+    HMODULE input=LoadLibraryExW(L"xinput1_4.dll",NULL,LOAD_LIBRARY_SEARCH_SYSTEM32);
+    typedef DWORD(WINAPI *GetState)(DWORD,void *);
+    GetState state=input?(GetState)GetProcAddress(input,"XInputGetState"):NULL;
+    if(state){unsigned char buffer[32]={0};DWORD result=state(0,buffer);
+        logmsg("ShaderToggler compatibility: controller preinitialization complete (status=%lu)",result);}
+    else logmsg("ShaderToggler compatibility: XInput initialization unavailable (error=%lu)",GetLastError());
+    /* Rebirth loads D3D12 dynamically. Load it before ReShade so the latter
+       installs its hooks immediately, instead of from a DLL notification. */
+    HMODULE d3d12=LoadLibraryExW(L"d3d12.dll",NULL,LOAD_LIBRARY_SEARCH_SYSTEM32);
+    logmsg("ShaderToggler compatibility: D3D12 preloaded (%p)",d3d12);
+    wcscpy(slash+1,L"ReShade64.dll");
+    reshade_module=LoadLibraryExW(path,NULL,LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR|LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+    logmsg("ShaderToggler compatibility: ReShade loaded (%p, error=%lu)",reshade_module,reshade_module?0:GetLastError());
+    BOOL compatible=!reshade_module||repair_reshade_lifetime(reshade_module);
+#ifdef FF7_REMAKE
+    if(reshade_module&&compatible)
+        compatible=repair_reshade_d3d11(reshade_module)&&repair_reshade_d3d11_cleanup(reshade_module);
+#endif
+    if(!compatible){
+        logmsg("ReShade compatibility setup failed; stopping before device creation");
+        ExitProcess(202);
+    }
+    return TRUE;
+}
 static FARPROC dxgi_proc(const char *name){
+    InitOnceExecuteOnce(&controller_once,prepare_shader_toggler,NULL,NULL);
+    if(reshade_module)return GetProcAddress(reshade_module,name);
     HMODULE m=GetModuleHandleA("dxgi.dll");if(!m)m=LoadLibraryA("dxgi.dll");
     return m?GetProcAddress(m,name):NULL;
 }
@@ -238,12 +295,20 @@ static DWORD WINAPI worker(LPVOID unused)
 BOOL WINAPI DllMain(HINSTANCE inst,DWORD reason,LPVOID reserved)
 {
     (void)reserved;if(reason==DLL_PROCESS_ATTACH){self_module=inst;DisableThreadLibraryCalls(inst);InitializeCriticalSection(&lock);
-        char path[MAX_PATH];DWORD n=GetEnvironmentVariableA("REBIRTH_HDR_LOG",path,MAX_PATH);
+        char path[MAX_PATH];DWORD n=GetEnvironmentVariableA(GAME_LOG_ENV,path,MAX_PATH);
         if(n&&n<MAX_PATH)logf=fopen(path,"w");
-        else {n=GetEnvironmentVariableA("USERPROFILE",path,MAX_PATH);if(n&&n<MAX_PATH-32){strcat(path,"\\rebirth-hdrfix.log");logf=fopen(path,"w");}}
+        else {n=GetEnvironmentVariableA("USERPROFILE",path,MAX_PATH);if(n&&n<MAX_PATH-32){strcat(path,GAME_LOG_FILE);logf=fopen(path,"w");}}
         allowHdr=GetEnvironmentVariableA("W3HDRFIX_ALLOW_HDR",NULL,0)>0;
-        logmsg("FF7 Rebirth NoHDR v5 loaded, pid=%lu (%s)",GetCurrentProcessId(),allowHdr?"diagnostic only":"SDR capability filter");
+        logmsg("FF7 " GAME_NAME " NoHDR v5 loaded, pid=%lu (%s)",GetCurrentProcessId(),allowHdr?"diagnostic only":"SDR capability filter");
+#ifdef FF7_REMAKE
+        crash_trace_handler=AddVectoredExceptionHandler(1,trace_remake_fault);
+        logmsg("Remake cleanup exception tracing enabled");
+#endif
         /* Patch already resolved main executable imports before returning from attach. */
         patch_imports(GetModuleHandleA(NULL));HANDLE t=CreateThread(NULL,0,worker,NULL,0,NULL);if(t)CloseHandle(t);
+#ifdef FF7_REMAKE
+    }else if(reason==DLL_PROCESS_DETACH&&crash_trace_handler){
+        RemoveVectoredExceptionHandler(crash_trace_handler);crash_trace_handler=NULL;
+#endif
     }return TRUE;
 }

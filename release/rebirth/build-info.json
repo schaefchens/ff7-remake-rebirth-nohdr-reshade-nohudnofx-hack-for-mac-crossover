@@ -1,8 +1,8 @@
 {
-  "format_version": 1,
+  "format_version": 2,
   "game": "ff7rebirth",
   "architecture": "x86_64",
-  "loader_sha256": "cb5fbe8cc86a7e376633af1bf3b95619ed6cfd72970133eb1ec9a49999e4face",
+  "loader_sha256": "ad3476215972f164c8a83dad175e5bcda95a9c2099f6d3180855a87b1e4b12a4",
   "ffviihook_exports": [
     {
       "ordinal": 1,
@@ -872,5 +872,13 @@
       "ordinal": 217,
       "name": "wod32Message"
     }
-  ]
+  ],
+  "compatibility": {
+    "reshade_version": "6.7.3.2148",
+    "reshade_sha256": "ec9245d05c11751f2ac0d2256e6921ad8fb36be9172ef6d587856591eb729a25",
+    "shader_toggler_version": "1.3.9.0",
+    "shader_toggler_sha256": "6307d48e1bc89e33bd5e5ed958446de48660e3dfe70c685c3cb5ff0022e2d1f9",
+    "status": "experimental; Rebirth delayed fatal error remains unresolved"
+  },
+  "provenance": "Preserved game-tested development binary; public source subsequently consolidated into game-specific build paths."
 }

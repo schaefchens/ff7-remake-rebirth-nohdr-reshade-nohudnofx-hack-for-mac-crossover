@@ -6,18 +6,33 @@ import unittest
 from unittest import mock
 
 from scripts import manage
-from scripts.pe import export_layout
+from scripts.pe import export_layout, exports
+from scripts.profiles import GAMES, compatibility
 
 
 class PackagedReleaseTests(unittest.TestCase):
     def test_prebuilt_loader_checksum_and_interface(self):
         root = Path(__file__).resolve().parents[1]
-        metadata = json.loads((root / "release/build-info.json").read_text())
-        loader = root / "release/xinput1_3.dll"
         expected = json.loads((root / "src/ffviihook_exports.json").read_text())
-        self.assertEqual(manage.sha(loader), metadata["loader_sha256"])
-        self.assertEqual(export_layout(loader), expected)
-        self.assertEqual(metadata["ffviihook_exports"], expected)
+        for game in GAMES:
+            with self.subTest(game=game):
+                metadata = json.loads((root / "release" / game / "build-info.json").read_text())
+                loader = root / "release" / game / "xinput1_3.dll"
+                self.assertEqual(manage.sha(loader), metadata["loader_sha256"])
+                self.assertEqual(metadata["game"], GAMES[game]["id"])
+                self.assertEqual(metadata["format_version"], 2)
+                self.assertEqual(metadata["compatibility"], compatibility(game))
+                self.assertEqual(export_layout(loader), expected)
+                self.assertEqual(metadata["ffviihook_exports"], expected)
+                for item in exports(loader):
+                    if item["name"] not in ("XInputGetState", "XInputSetState"):
+                        self.assertEqual(item["forwarder"], "FFVIIHook/xinput1_3." + item["name"])
+
+    def test_release_contains_only_our_loaders_and_metadata(self):
+        root = Path(__file__).resolve().parents[1]
+        files = {str(p.relative_to(root / "release")) for p in (root / "release").rglob("*") if p.is_file()}
+        self.assertEqual(files, {"SHA256SUMS", "remake/xinput1_3.dll", "remake/build-info.json",
+                                 "rebirth/xinput1_3.dll", "rebirth/build-info.json"})
 
 
 def fixture_dll(path, names=((2, "XInputGetState"), (3, "XInputSetState")), marker=b"FFVIIHook by emoose"):
@@ -160,7 +175,7 @@ class PEAndProcessTests(unittest.TestCase):
 
     def test_detects_windows_game_process_on_macos(self):
         with mock.patch.object(manage.subprocess, "check_output", return_value="C:\\Steam\\ff7rebirth_.exe\n"):
-            with self.assertRaisesRegex(ValueError, "Close Rebirth"):
+            with self.assertRaisesRegex(ValueError, "Close Remake and Rebirth"):
                 manage.ensure_closed()
 
 
